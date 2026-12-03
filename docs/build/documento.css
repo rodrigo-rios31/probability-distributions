@@ -1,0 +1,378 @@
+/* Estilos de impresión de la documentación (carta, 8.5 × 11 in) */
+:root {
+  --acento: #4f46e5;
+  --acento-2: #0891b2;
+  --acento-suave: #eef0ff;
+  --texto: #1e293b;
+  --tenue: #5b6577;
+  --muy-tenue: #8b94a6;
+  --borde: #dfe4ee;
+  --fondo-2: #f6f8fc;
+  --rojo: #ef4444;
+}
+
+@page {
+  size: letter;
+  margin: 21mm 19mm 19mm 19mm;
+  @top-left {
+    content: "Distribuciones de Probabilidad";
+    font: 600 8pt "Segoe UI", sans-serif;
+    color: #4f46e5;
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+  }
+  @top-right {
+    content: "Documentación del proyecto";
+    font: 8pt "Segoe UI", sans-serif;
+    color: #8b94a6;
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+  }
+  @bottom-left {
+    content: "rodrigo-rios31.github.io/probability-distributions";
+    font: 7.5pt "Segoe UI", sans-serif;
+    color: #a3abbb;
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+  @bottom-right {
+    content: "Página " counter(page) " de " counter(pages);
+    font: 8pt "Segoe UI", sans-serif;
+    color: #6b7488;
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+}
+@page portada {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font: 10pt/1.55 "Segoe UI", "Segoe UI Variable Text", system-ui, sans-serif;
+  color: var(--texto);
+  font-variant-numeric: lining-nums;
+}
+
+/* ------------------------------------------------------------ portada */
+.portada {
+  page: portada;
+  position: relative;
+  height: 279mm;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120mm 90mm at 85% 8%, rgba(255,255,255,.18), transparent 70%),
+    linear-gradient(150deg, #3730a3 0%, #4f46e5 40%, #0e7490 100%);
+  padding: 26mm 22mm 18mm;
+  display: flex;
+  flex-direction: column;
+}
+.portada .curvas { position: absolute; inset: auto 0 0 0; height: 120mm; opacity: .16; }
+.portada .logo { width: 30mm; height: 30mm; border-radius: 7mm; box-shadow: 0 3mm 9mm rgba(0,0,0,.25); }
+.portada .kicker { margin-top: 12mm; font: 700 10pt "Segoe UI"; letter-spacing: .28em; opacity: .85; }
+.portada .titulo { margin: 3mm 0 0; font: 800 38pt/1.05 "Segoe UI"; letter-spacing: -.01em; }
+.portada .subtitulo { margin: 6mm 0 0; font: 13.5pt/1.45 "Segoe UI"; max-width: 150mm; opacity: .93; }
+.portada .captura {
+  position: relative;
+  margin: 11mm 0 9mm;
+  width: 150mm;
+  border-radius: 4mm;
+  overflow: hidden;
+  border: 1mm solid rgba(255,255,255,.35);
+  box-shadow: 0 6mm 16mm rgba(10, 15, 40, .45);
+  background: #fff;
+}
+.portada .captura img { display: block; width: 100%; height: auto; }
+.portada .meta {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm 8mm;
+  font-size: 9.5pt;
+  position: relative;
+}
+.portada .meta div span { display: block; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-bottom: .6mm; }
+.portada .meta div b { font-weight: 600; word-break: break-word; }
+
+/* ------------------------------------------------------------ títulos */
+h1 {
+  break-before: page;
+  margin: 0 0 6mm;
+  padding-bottom: 3mm;
+  font: 700 21pt/1.2 "Segoe UI";
+  color: #0f172a;
+  border-bottom: 1.2pt solid var(--borde);
+  letter-spacing: -.01em;
+}
+h1 .num {
+  display: inline-block;
+  min-width: 11mm;
+  margin-right: 2mm;
+  color: var(--acento);
+}
+h1.libre { }
+h2 {
+  margin: 7mm 0 2.5mm;
+  font: 700 13.5pt/1.3 "Segoe UI";
+  color: #1e1b4b;
+  break-after: avoid;
+}
+h2 .num { color: var(--acento); margin-right: 1.5mm; }
+h3 {
+  margin: 5mm 0 1.5mm;
+  font: 700 10.5pt/1.35 "Segoe UI";
+  color: #312e81;
+  break-after: avoid;
+}
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+a { color: var(--acento); text-decoration: none; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: .8mm 0; }
+b, strong { font-weight: 600; color: #0f172a; }
+code {
+  font: 8.6pt "Cascadia Mono", Consolas, monospace;
+  background: #f1f4f9;
+  border: .4pt solid #e2e7f0;
+  border-radius: 1mm;
+  padding: 0 1mm;
+  color: #3730a3;
+}
+.eq { margin: 2mm 0 3mm; text-align: center; break-inside: avoid; }
+.eq .katex-display { margin: 0; }
+.katex { font-size: 1.06em; }
+.salto { break-before: page; }
+.mantener { break-inside: avoid; }
+
+/* ------------------------------------------------------------ índice */
+.toc { margin-top: 2mm; }
+.toc a { display: flex; align-items: baseline; gap: 2mm; color: var(--texto); padding: .9mm 0; }
+.toc .tt { flex: 1; display: flex; align-items: baseline; }
+.toc .tt::after {
+  content: "";
+  flex: 1;
+  margin: 0 1.5mm;
+  border-bottom: .6pt dotted #b8c0cf;
+  transform: translateY(-1mm);
+}
+.toc .tp { min-width: 8mm; text-align: right; font-variant-numeric: tabular-nums; color: var(--tenue); }
+.toc .toc-1 { margin-top: 2.6mm; font-weight: 700; font-size: 10.5pt; }
+.toc .toc-1 .tn { color: var(--acento); min-width: 7mm; }
+.toc .toc-2 { padding-left: 7mm; font-size: 9.4pt; }
+.toc .toc-2 .tn { color: var(--muy-tenue); min-width: 10mm; }
+.toc.lof .toc-2 { padding-left: 0; font-size: 8.8pt; }
+.toc.lof .toc-2 .tn { min-width: 8mm; color: var(--acento); font-weight: 600; }
+.toc.lof .tt { display: block; }
+.toc.lof .tt::after { display: none; }
+
+/* ------------------------------------------------------------ figuras */
+.fig {
+  margin: 4mm auto 5mm;
+  width: var(--ancho, 100%);
+  text-align: center;
+  break-inside: avoid;
+}
+.fig img {
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+  border: .6pt solid #d3d9e4;
+  border-radius: 2mm;
+  object-fit: contain;
+}
+.fig.sin-borde img { border: 0; border-radius: 0; }
+.fig figcaption {
+  margin-top: 2mm;
+  font-size: 8.3pt;
+  line-height: 1.4;
+  color: var(--tenue);
+  text-align: center;
+}
+.fig figcaption b { color: var(--acento); }
+.grid { display: grid; gap: 4mm 5mm; align-items: start; margin: 3mm 0; }
+.grid.g2 { grid-template-columns: 1fr 1fr; }
+.grid.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.grid .fig { margin: 0; width: 100%; }
+.anot { position: relative; display: block; }
+.anot img { width: 100%; max-height: none; }
+.anot .badge {
+  position: absolute;
+  width: 5.6mm; height: 5.6mm;
+  margin: -2.8mm 0 0 -2.8mm;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: #fff;
+  font: 700 8pt/5.6mm "Segoe UI";
+  text-align: center;
+  border: .5mm solid #fff;
+  box-shadow: 0 .4mm 1.2mm rgba(0,0,0,.3);
+}
+.anot .marco {
+  position: absolute;
+  border: .45mm dashed rgba(239, 68, 68, .85);
+  border-radius: 1.6mm;
+}
+.leyenda { columns: 2; column-gap: 8mm; font-size: 9pt; margin: 0 0 3mm; padding-left: 0; list-style: none; }
+.leyenda li { break-inside: avoid; display: flex; gap: 2mm; margin: 1.2mm 0; }
+.leyenda li > span:first-child {
+  flex: none;
+  width: 5mm; height: 5mm;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: #fff;
+  font: 700 7.5pt/5mm "Segoe UI";
+  text-align: center;
+  margin-top: .3mm;
+}
+
+/* ------------------------------------------------------------ tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2mm 0 4.5mm;
+  font-size: 8.7pt;
+  line-height: 1.42;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th {
+  text-align: left;
+  background: var(--acento-suave);
+  color: #312e81;
+  font-weight: 700;
+  padding: 2mm 2.2mm;
+  border-bottom: .8pt solid #c7cdf8;
+}
+td { padding: 1.7mm 2.2mm; border-bottom: .5pt solid #e5e9f1; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbfd; }
+td.c, th.c { text-align: center; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+table.compacta { font-size: 8.2pt; }
+table.compacta td { padding: 1mm 2mm; }
+table.compacta th { padding: 1.6mm 2mm; }
+.si { color: #059669; font-weight: 700; }
+.no { color: #b6bdca; }
+.mono { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8pt; }
+
+/* ------------------------------------------------------------ recuadros */
+.nota {
+  margin: 3mm 0 4mm;
+  padding: 3mm 4mm;
+  border-left: 1.1mm solid var(--acento-2);
+  border-radius: 0 2mm 2mm 0;
+  background: #ecfeff;
+  font-size: 9.2pt;
+  break-inside: avoid;
+}
+.nota .nt { display: block; margin-bottom: .8mm; color: #155e75; }
+.nota.ok { border-color: #10b981; background: #ecfdf5; }
+.nota.ok .nt { color: #065f46; }
+.nota.aviso { border-color: #f59e0b; background: #fffbeb; }
+.nota.aviso .nt { color: #92400e; }
+.nota.acento { border-color: var(--acento); background: var(--acento-suave); }
+.nota.acento .nt { color: #3730a3; }
+.nota p:last-child { margin-bottom: 0; }
+
+.code { margin: 2.5mm 0 4mm; break-inside: avoid; }
+.code-t {
+  font: 600 7.8pt "Segoe UI";
+  color: var(--tenue);
+  background: #eef1f7;
+  border: .5pt solid #dfe4ee;
+  border-bottom: 0;
+  border-radius: 1.6mm 1.6mm 0 0;
+  padding: 1.2mm 3mm;
+}
+.code pre {
+  margin: 0;
+  padding: 2.6mm 3.2mm;
+  font: 7.3pt/1.5 "Cascadia Mono", Consolas, monospace;
+  background: #f8fafc;
+  border: .5pt solid #dfe4ee;
+  border-radius: 0 0 1.6mm 1.6mm;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #1e293b;
+}
+.code-t + pre { border-radius: 0 0 1.6mm 1.6mm; }
+.code pre:first-child { border-radius: 1.6mm; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 5mm; }
+.tile {
+  border: .6pt solid #d9def8;
+  border-radius: 2.4mm;
+  padding: 3mm 3mm 2.6mm;
+  background: linear-gradient(160deg, #f5f6ff, #effbfd);
+  break-inside: avoid;
+}
+.tile .tv { font: 800 17pt/1.1 "Segoe UI"; color: var(--acento); }
+.tile .tl { margin-top: 1mm; font-size: 8.2pt; color: var(--tenue); line-height: 1.3; }
+
+/* Línea de tiempo de fases */
+.fases { list-style: none; padding: 0; margin: 3mm 0 4mm; counter-reset: fase; }
+.fases li {
+  counter-increment: fase;
+  position: relative;
+  padding: 0 0 3.2mm 11mm;
+  margin: 0;
+  break-inside: avoid;
+}
+.fases li::before {
+  content: counter(fase);
+  position: absolute;
+  left: 0; top: .2mm;
+  width: 6.6mm; height: 6.6mm;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  font: 700 8.5pt/6.6mm "Segoe UI";
+  text-align: center;
+}
+.fases li::after {
+  content: "";
+  position: absolute;
+  left: 3.15mm; top: 7.4mm; bottom: .6mm;
+  width: .4mm;
+  background: #d6dbf7;
+}
+.fases li:last-child::after { display: none; }
+.fases b { display: block; color: #1e1b4b; }
+.fases .art { font-size: 8.4pt; color: var(--tenue); }
+
+/* Catálogo de distribuciones */
+.catalogo { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin: 3mm 0; }
+.dcard {
+  border: .6pt solid #dde2ec;
+  border-radius: 2.2mm;
+  padding: 2.6mm 3.2mm 2.2mm;
+  break-inside: avoid;
+  font-size: 8.4pt;
+  background: #fff;
+}
+.dcard .dn { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; margin-bottom: 1.4mm; }
+.dcard .dn b { font-size: 10.5pt; color: #1e1b4b; }
+.dcard .dn span { font-size: 7.2pt; letter-spacing: .1em; text-transform: uppercase; color: var(--acento); font-weight: 700; }
+.dcard .fila { display: grid; grid-template-columns: 17mm 1fr; gap: 1.5mm; padding: .7mm 0; border-top: .4pt solid #eef1f6; align-items: center; }
+.dcard .fila > span:first-child { color: var(--muy-tenue); font-size: 7.6pt; }
+.dcard .katex { font-size: .98em; }
+.dcard .ancho .katex { font-size: .9em; }
+
+/* Diagrama */
+.diagrama { margin: 3mm 0 2mm; break-inside: avoid; }
+.diagrama svg { width: 100%; height: auto; display: block; }
+
+/* Árbol de archivos */
+.arbol { font: 8pt/1.55 "Cascadia Mono", Consolas, monospace; background: #f8fafc; border: .5pt solid #dfe4ee; border-radius: 2mm; padding: 3mm 4mm; white-space: pre; break-inside: avoid; }
+.arbol .c { color: #7c8597; }
+
+.pie-nota { font-size: 8pt; color: var(--muy-tenue); }
+.refs { padding-left: 6mm; }
+.refs li { margin: 1.8mm 0; font-size: 9pt; line-height: 1.45; }
+.dos-col { columns: 2; column-gap: 7mm; }
+.dos-col > * { break-inside: avoid; }

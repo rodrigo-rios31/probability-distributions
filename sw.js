@@ -1,5 +1,5 @@
 /* Service worker: permite usar la app sin conexión (stale-while-revalidate). */
-const CACHE = 'pd-v2';
+const CACHE = 'pd-v3';
 const CORE = [
   './',
   './index.html',

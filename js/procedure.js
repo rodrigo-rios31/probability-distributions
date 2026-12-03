@@ -757,7 +757,10 @@
     }
 
     const m = B - A + 1;
-    const compLeft = A - sLo, compRight = sHi - B;
+    // Valores fuera del intervalo (0 si el intervalo llega al extremo del soporte,
+    // incluso cuando el soporte es infinito: ∞ − ∞ daría NaN)
+    const compLeft = A <= sLo ? 0 : A - sLo;
+    const compRight = B >= sHi ? 0 : sHi - B;
     const compCount = compLeft + compRight;
 
     if (m <= MAXT) {

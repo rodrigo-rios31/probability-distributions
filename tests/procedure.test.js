@@ -143,5 +143,14 @@ for (const d of D.list) {
   if (!fin.math[0].includes('\\boxed{0.0548}')) fail(`ejemplo: resultado ${fin.math[0]}`);
 }
 
+// Regresión: en soporte infinito (Poisson) la cola derecha debe usar el complemento
+{
+  const proc = P.build({
+    d: D.byId.poisson, p: { lambda: 4 }, mode: 'upper', x1: 3, x2: 8,
+    ops: OPSETS[0], inv: { type: 'left', p: 0.5 }, decimals: 6,
+  });
+  if (!proc.steps.some((s) => s.title === 'Usamos el complemento')) fail('Poisson P(X ≥ 3): no se usó el complemento');
+}
+
 console.log(`\n${builds} procedimientos generados, ${formulas} fórmulas renderizadas con KaTeX, ${fails} fallas.`);
 process.exit(fails ? 1 : 0);

@@ -84,6 +84,8 @@ export function datos() {
     ['js/app.js', 'Controlador: estado, eventos, resultados, fórmulas, tabla, selector y persistencia.'],
     ['sw.js', 'Service worker: caché para uso sin conexión (PWA).'],
     ['server.js', 'Servidor estático local sin dependencias (Node.js).'],
+    ['instalar-y-ejecutar.ps1', 'Script de PowerShell: instala Node.js si falta, inicia el servidor y abre el navegador.'],
+    ['Ejecutar.cmd', 'Lanzador de doble clic para el script de PowerShell (Windows).'],
     ['manifest.webmanifest', 'Manifiesto de la aplicación web instalable.'],
     ['tests/accuracy.test.js', 'Pruebas de precisión contra valores de referencia de 50 dígitos.'],
     ['tests/procedure.test.js', 'Pruebas del procedimiento: resultados y fórmulas KaTeX.'],

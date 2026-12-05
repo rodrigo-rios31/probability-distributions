@@ -71,13 +71,30 @@ ${h.sec('Instalación, ejecución y despliegue')}
 ${h.sub('Requisitos')}
 ${h.table(['Para…', 'Se necesita'], [
     ['Usar la aplicación', 'Cualquier navegador moderno: Chrome, Edge, Firefox o Safari, en computadora o celular.'],
-    ['Ejecutarla localmente', 'Opcional: Node.js 18 o posterior (se usó la versión 26). También funciona abriendo <code>index.html</code> directamente.'],
+    ['Ejecutarla localmente en Windows', 'Nada: <code>Ejecutar.cmd</code> instala Node.js automáticamente si falta (sección 10.2).'],
+    ['Ejecutarla localmente en macOS o Linux', 'Node.js 18 o posterior (se usó la versión 26). También funciona abriendo <code>index.html</code> directamente.'],
     ['Ejecutar las pruebas', 'Node.js.'],
     ['Regenerar los valores de referencia', 'Python 3 con la librería mpmath.'],
     ['Regenerar esta documentación', 'Node.js, Microsoft Edge o Google Chrome, y Python 3 con pypdf.'],
   ], { widths: ['32%', '68%'], cls: 'compacta' })}
 
 ${h.sub('Ejecución local')}
+${h.h3('En Windows: instalación automática')}
+${h.p('Para pasar la aplicación a otras personas basta con compartir la carpeta del proyecto (o el ZIP que se descarga de GitHub con <b>Code → Download ZIP</b>). La persona solo tiene que hacer <b>doble clic en <code>Ejecutar.cmd</code></b>. Ese archivo abre el script de PowerShell <code>instalar-y-ejecutar.ps1</code>, que:')}
+${h.ol([
+    'Busca <b>Node.js 18 o posterior</b>, la única dependencia: se usa para el servidor local. No hay paquetes de npm que instalar porque la librería de fórmulas (KaTeX) ya viene incluida.',
+    'Si no lo encuentra, instala <b>Node.js LTS con winget</b>, el instalador oficial de Windows. Si winget no está disponible o falla (por ejemplo, sin permisos de administrador), descarga la <b>versión portátil oficial</b> de nodejs.org dentro de la carpeta <code>.runtime</code> del proyecto y verifica su firma SHA-256 antes de usarla.',
+    'Inicia el servidor en un puerto libre (5173 por defecto), escuchando solo en la propia computadora para que Windows no muestre el aviso del firewall, y abre la aplicación en el navegador.',
+  ])}
+${h.table(['Opción', 'Qué hace'], [
+    ['<code>.\\instalar-y-ejecutar.ps1</code>', 'Instala lo que falte, inicia la aplicación y abre el navegador (lo mismo que <code>Ejecutar.cmd</code>).'],
+    ['<code>-Verificar</code>', 'Instala lo que falte, ejecuta las pruebas automáticas, comprueba que el servidor responde y termina.'],
+    ['<code>-SoloInstalar</code>', 'Solo instala Node.js si hace falta.'],
+    ['<code>-Portable</code>', 'Usa Node.js portátil dentro del proyecto, sin instalar nada en el sistema ni pedir administrador.'],
+    ['<code>-Puerto 8080</code>, <code>-SinNavegador</code>', 'Elige otro puerto o no abre el navegador.'],
+  ], { widths: ['34%', '66%'], cls: 'compacta' })}
+${h.p('El lanzador <code>.cmd</code> ejecuta PowerShell con <code>-ExecutionPolicy Bypass</code>, porque Windows bloquea por defecto la ejecución directa de archivos <code>.ps1</code>. Se probaron los dos caminos: con Node.js ya instalado y con la descarga portátil. El camino de winget no se ejecutó en el equipo de desarrollo porque ya tenía Node.js; si falla, el script recurre a la versión portátil.')}
+${h.h3('En cualquier sistema, con Node.js instalado')}
 ${h.code(`git clone https://github.com/rodrigo-rios31/probability-distributions.git
 cd probability-distributions
 node server.js

@@ -48,13 +48,50 @@ Las pruebas comparan contra valores de referencia de 50 dígitos generados con `
 
 ## Cómo usarla
 
-Abre `index.html` directamente en el navegador, o levanta el servidor local incluido (sin dependencias):
+- **En línea:** <https://rodrigo-rios31.github.io/probability-distributions/>
+- **En tu computadora (Windows):** sigue los pasos de abajo.
+
+### Ejecutar en otra computadora con Windows
+
+1. Descarga el proyecto: en GitHub, botón **Code → Download ZIP**, y descomprímelo
+   (o `git clone https://github.com/rodrigo-rios31/probability-distributions.git`).
+2. Haz doble clic en **`Ejecutar.cmd`**.
+
+Eso es todo. El script `instalar-y-ejecutar.ps1`:
+
+- Busca **Node.js 18 o posterior**, la única dependencia (se usa para el servidor local; no hay paquetes
+  de npm y la librería de fórmulas, KaTeX, ya viene incluida).
+- Si no está instalado, instala **Node.js LTS con winget**. Si winget no está disponible o falla, descarga la
+  **versión portátil oficial** de nodejs.org dentro de la carpeta `.runtime` del proyecto, sin pedir permisos de
+  administrador, y verifica su firma SHA-256 antes de usarla.
+- Inicia el servidor en <http://localhost:5173> (o el siguiente puerto libre), solo para esta computadora,
+  y abre el navegador.
+
+Deja la ventana abierta mientras usas la aplicación; para cerrarla presiona `Ctrl+C` o cierra la ventana.
+La primera vez se necesita internet si hay que instalar Node.js; después funciona sin conexión.
+
+Opciones (desde PowerShell, en la carpeta del proyecto):
+
+```powershell
+.\instalar-y-ejecutar.ps1 -Verificar        # instala, corre las pruebas, comprueba el servidor y termina
+.\instalar-y-ejecutar.ps1 -SoloInstalar     # solo instala Node.js si hace falta
+.\instalar-y-ejecutar.ps1 -Portable         # usa Node.js portátil dentro del proyecto (sin instalar nada)
+.\instalar-y-ejecutar.ps1 -Puerto 8080 -SinNavegador
+```
+
+> Si Windows muestra una advertencia de seguridad al abrir `Ejecutar.cmd` (pasa con archivos descargados de
+> internet), elige **Ejecutar**. Si abres el `.ps1` directamente, usa clic derecho → **Ejecutar con PowerShell**.
+
+### Otras formas
+
+En macOS o Linux (o si ya tienes Node.js), desde la carpeta del proyecto:
 
 ```bash
 node server.js
 ```
 
-y entra a <http://localhost:5173>.
+y entra a <http://localhost:5173>. También se puede abrir `index.html` directamente en el navegador; en ese caso
+todo funciona excepto el modo sin conexión.
 
 ### Instalar en el celular
 
@@ -89,5 +126,9 @@ js/procedure.js         Procedimiento paso a paso (fórmulas y sustituciones)
 js/app.js               Lógica de la interfaz
 vendor/katex/           KaTeX 0.16.11 (fórmulas) incluido localmente
 sw.js, manifest.webmanifest   PWA / modo sin conexión
+server.js               Servidor local sin dependencias (Node.js)
+Ejecutar.cmd            Doble clic: instala lo necesario y abre la aplicación (Windows)
+instalar-y-ejecutar.ps1 Script de PowerShell que hace la instalación y el arranque
 tests/                  Pruebas de precisión
+docs/                   Documentación en PDF y su generador
 ```

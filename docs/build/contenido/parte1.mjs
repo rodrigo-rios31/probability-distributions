@@ -295,6 +295,8 @@ ${h.table(['Problema', 'Causa', 'Solución'], [
 ├── manifest.webmanifest    <span class="c">manifiesto PWA</span>
 ├── sw.js                   <span class="c">service worker (sin conexión)</span>
 ├── server.js               <span class="c">servidor local</span>
+├── instalar-y-ejecutar.ps1 <span class="c">instalación y arranque en Windows</span>
+├── Ejecutar.cmd            <span class="c">lanzador de doble clic</span>
 ├── tests/                  <span class="c">pruebas automáticas y referencias</span>
 ├── docs/                   <span class="c">esta documentación y su generador</span>
 ├── package.json
